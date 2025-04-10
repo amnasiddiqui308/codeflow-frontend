@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layout } from './Layout';
+import { Layout } from '../../components/layouts/ProjectLayout';
 import { Star, Users, Settings, ChevronDown, Maximize2, Filter } from 'lucide-react';
 import { KanbanBoard } from './KanbanBoard';
 

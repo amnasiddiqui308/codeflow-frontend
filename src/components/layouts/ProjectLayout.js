@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar } from './Navbar';
-import { Sidebar } from './Sidebar';
+import { Sidebar } from './ProjectSidebar';
+
 
 export function Layout({ children }) {
   return (

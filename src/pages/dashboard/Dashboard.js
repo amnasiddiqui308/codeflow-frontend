@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Plus, Filter } from 'lucide-react';
-import { Layout } from './Layout';
+import { Layout } from '../../components/layouts/DashboardLayout';
 
 function Dashboard() {
 	const [activeTab, setActiveTab] = useState('projects');
