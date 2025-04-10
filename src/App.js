@@ -1,12 +1,12 @@
-import React from 'react';
+import React from "react";
 
-
-function App() {
-	return (
-		<h1>
-			Hello World
-		</h1>
-	);
+const App = () => {
+  return (
+	<div>
+	  <h1>Codeflow</h1>
+	  <p>Welcome to Codeflow!</p>
+	</div>
+  );
 }
 
 export default App;
