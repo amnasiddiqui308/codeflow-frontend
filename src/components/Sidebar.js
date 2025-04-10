@@ -4,7 +4,7 @@ import { Settings } from 'lucide-react';
 export function Sidebar() {
   return (
     <div className="w-64 bg-[#252526] border-r border-[#333]">
-      <div className="p-4 bg-[#2D2D2D] border-b border-[#333] flex items-center gap-2">
+      <div className="p-3 bg-[#2D2D2D] border-b border-[#333] flex items-center gap-2">
         <div className="w-8 h-8 bg-green-600 rounded-full flex items-center justify-center">
           D
         </div>
