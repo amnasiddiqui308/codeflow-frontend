@@ -7,7 +7,7 @@ export function Project() {
     <Layout>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-purple-700 rounded flex items-center justify-center text-2xl">
+          <div className="w-12 h-12 bg-purple-900 rounded flex items-center justify-center text-2xl">
             P
           </div>
           <div>
