@@ -1,6 +1,6 @@
 import React from 'react';
 import { Layout } from './Layout';
-import { Star, Users, GitBranch } from 'lucide-react';
+import { Star, Users, GitBranch, Plus } from 'lucide-react';
 
 export function Project() {
   return (
@@ -36,7 +36,7 @@ export function Project() {
           <p className="text-gray-400 mb-4">Help others get on board!</p>
           <p className="text-gray-400">Describe your project and make it easier for other people to understand it.</p>
           <button className="mt-4 text-white bg-[#3D3D3D] hover:bg-[#4D4D4D] px-4 py-2 rounded flex items-center gap-2">
-            + Add Project Description
+            <Plus size={14} /> Add Project Description
           </button>
         </div>
 
