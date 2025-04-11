@@ -1,18 +1,21 @@
 import React, { useState } from 'react';
 import { KanbanColumn } from './KanbanColumn';
 
-
-
 export function KanbanBoard() {
   const [tasks, setTasks] = useState([]);
 
-  const addTask = (title, status) => {
+  const addTask = (title, description, status) => {
     const newTask = {
       id: Math.random().toString(36).substr(2, 9),
       title,
+      description,
       status,
     };
     setTasks([...tasks, newTask]);
+  };
+
+  const deleteTask = (taskId) => {
+    setTasks(tasks.filter(task => task.id !== taskId));
   };
 
   const columns = [
@@ -30,6 +33,7 @@ export function KanbanBoard() {
             title={column.title} 
             tasks={column.tasks}
             onAddTask={addTask}
+            onDeleteTask={deleteTask}
           />
         ))}
       </div>
