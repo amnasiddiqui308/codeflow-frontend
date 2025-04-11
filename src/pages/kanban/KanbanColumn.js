@@ -1,6 +1,36 @@
 import React, { useState } from 'react';
 import { Plus, Search, ChevronLeft, ChevronRight, AlertCircle, Trash2, X } from 'lucide-react';
 
+
+const Task = ({ id, title, description, status, onDeleteTask }) => {
+  return (
+    <div
+      key={id}
+      className="bg-[#1E1E1E] p-3 rounded mb-2 border-l-4 border-green-500 hover:bg-[#2D2D2D] group"
+    >
+      <div className="flex items-start gap-2">
+        <AlertCircle size={16} className="text-green-500 mt-1 flex-shrink-0" />
+        <div className="flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <div className="text-sm font-medium">{title}</div>
+            <button
+              onClick={() => onDeleteTask(id)}
+              className="opacity-0 group-hover:opacity-100 p-1 hover:bg-[#3D3D3D] rounded transition-opacity"
+            >
+              <Trash2 size={14} className="text-gray-400 " />
+            </button>
+          </div>
+          {description && (
+            <div className="text-xs text-gray-400 mt-1">{description}</div>
+          )}
+          <div className="text-xs text-gray-500 mt-1">{status}</div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+
 export function KanbanColumn({ title, tasks, onAddTask, onDeleteTask }) {
   const [isAddingTask, setIsAddingTask] = useState(false);
   const [newTaskTitle, setNewTaskTitle] = useState('');
@@ -89,29 +119,7 @@ export function KanbanColumn({ title, tasks, onAddTask, onDeleteTask }) {
         )}
 
         {tasks.map((task, index) => (
-          <div
-            key={task.id}
-            className="bg-[#1E1E1E] p-3 rounded mb-2 border-l-4 border-green-500 hover:bg-[#2D2D2D] group"
-          >
-            <div className="flex items-start gap-2">
-              <AlertCircle size={16} className="text-green-500 mt-1 flex-shrink-0" />
-              <div className="flex-1">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="text-sm font-medium">{task.title}</div>
-                  <button
-                    onClick={() => onDeleteTask(task.id)}
-                    className="opacity-0 group-hover:opacity-100 p-1 hover:bg-[#3D3D3D] rounded transition-opacity"
-                  >
-                    <Trash2 size={14} className="text-gray-400 " />
-                  </button>
-                </div>
-                {task.description && (
-                  <div className="text-xs text-gray-400 mt-1">{task.description}</div>
-                )}
-                <div className="text-xs text-gray-500 mt-1">{task.status}</div>
-              </div>
-            </div>
-          </div>
+          <Task id={task.id} title={task.title} description={task.description} status={task.status} onDeleteTask={onDeleteTask} key={index} />
         ))}
       </div>
     </div>
