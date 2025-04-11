@@ -35,7 +35,6 @@ export function Board() {
 
       <div className="flex gap-2 mb-6">
         <button className="px-3 py-1 text-sm border-b-2 border-blue-500 text-blue-400">Board</button>
-        <button className="px-3 py-1 text-sm text-gray-400 hover:text-white">Analytics</button>
       </div>
 
       <KanbanBoard />
