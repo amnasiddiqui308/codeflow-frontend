@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Plus, Search, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import Task from './Task';
-import { Droppable } from 'react-beautiful-dnd';
+import { useDroppable } from '@dnd-kit/core';
 
 
 export function KanbanColumn({ title, tasks, onAddTask, onDeleteTask }) {
+	const { setNodeRef } = useDroppable({
+		id: title,
+	});
 	const [isAddingTask, setIsAddingTask] = useState(false);
 	const [newTaskTitle, setNewTaskTitle] = useState('');
 	const [newTaskDescription, setNewTaskDescription] = useState('');
@@ -62,49 +65,43 @@ export function KanbanColumn({ title, tasks, onAddTask, onDeleteTask }) {
 				</div>
 			</div>
 
-			<Droppable droppableId={title}>
-				{(provided, snapshot) => (
-					<div
-						ref={provided.innerRef}
-						{...provided.droppableProps}
-						isDraggingOver={snapshot.isDraggingOver}
-						className="flex-1 bg-[#2D2D2D] rounded-lg min-h-[200px] p-2"
+			<div
+				ref={setNodeRef}
+				className="flex-1 bg-[#2D2D2D] rounded-lg min-h-[200px] p-2"
 
-					>
-						{isAddingTask && (
-							<div className="bg-[#1E1E1E] p-2 rounded mb-2">
-								<div className="flex flex-col gap-2">
-									<input
-										type="text"
-										className="w-full bg-[#3C3C3C] border border-[#0078D4] rounded px-3 py-1.5 text-sm focus:outline-none"
-										placeholder="Enter task title"
-										value={newTaskTitle}
-										onChange={(e) => setNewTaskTitle(e.target.value)}
-										onKeyPress={handleKeyPress}
-										autoFocus
-									/>
-									<textarea
-										className="w-full bg-[#3C3C3C] border border-[#444] rounded px-3 py-1.5 text-sm focus:outline-none focus:border-[#0078D4] min-h-[60px] resize-none"
-										placeholder="Enter task description (optional)"
-										value={newTaskDescription}
-										onChange={(e) => setNewTaskDescription(e.target.value)}
-									/>
-									<button
-										className="bg-[#0078D4] hover:bg-[#106EBE] px-4 py-1.5 rounded text-sm w-full"
-										onClick={handleAddTask}
-									>
-										Add to top
-									</button>
-								</div>
-							</div>
-						)}
-
-						{tasks.map((task, index) => (
-							<Task id={task.id} title={task.title} description={task.description} status={task.status} onDeleteTask={onDeleteTask} key={index} />
-						))}
+			>
+				{isAddingTask && (
+					<div className="bg-[#1E1E1E] p-2 rounded mb-2">
+						<div className="flex flex-col gap-2">
+							<input
+								type="text"
+								className="w-full bg-[#3C3C3C] border border-[#0078D4] rounded px-3 py-1.5 text-sm focus:outline-none"
+								placeholder="Enter task title"
+								value={newTaskTitle}
+								onChange={(e) => setNewTaskTitle(e.target.value)}
+								onKeyPress={handleKeyPress}
+								autoFocus
+							/>
+							<textarea
+								className="w-full bg-[#3C3C3C] border border-[#444] rounded px-3 py-1.5 text-sm focus:outline-none focus:border-[#0078D4] min-h-[60px] resize-none"
+								placeholder="Enter task description (optional)"
+								value={newTaskDescription}
+								onChange={(e) => setNewTaskDescription(e.target.value)}
+							/>
+							<button
+								className="bg-[#0078D4] hover:bg-[#106EBE] px-4 py-1.5 rounded text-sm w-full"
+								onClick={handleAddTask}
+							>
+								Add to top
+							</button>
+						</div>
 					</div>
 				)}
-			</Droppable>
+
+				{tasks.map((task, index) => (
+					<Task id={task.id} title={task.title} description={task.description} status={task.status} onDeleteTask={onDeleteTask} key={index} />
+				))}
+			</div>
 
 		</div>
 	);
