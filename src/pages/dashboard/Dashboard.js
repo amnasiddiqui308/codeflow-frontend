@@ -52,6 +52,25 @@ function Dashboard() {
         }
     };
 
+    // Function to handle project update
+    const handleUpdateProject = async (projectId, updatedData) => {
+        try {
+            const response = await api.put(`/projects/${projectId}`, updatedData);
+            
+            // Update the projects state with the updated project
+            setProjects(projects.map(project => 
+                project._id === projectId ? response.data.data : project
+            ));
+            
+            // Optional: Show success notification
+            console.log('Project updated successfully');
+        } catch (error) {
+            console.error('Error updating project:', error);
+            // Optional: Show error notification
+            throw error; // Re-throw the error so the Project component can handle it
+        }
+    };
+
     // Function to handle new project form input changes
     const handleInputChange = (e) => {
         const { name, value } = e.target;
@@ -162,6 +181,7 @@ function Dashboard() {
                             name={project.name} 
                             description={project.description}
                             onDelete={handleDeleteProject}
+                            onUpdate={handleUpdateProject}
                         />
                     ))
                 ) : (
