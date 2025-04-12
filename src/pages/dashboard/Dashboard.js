@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Filter } from 'lucide-react';
 import { Layout } from '../../components/layouts/DashboardLayout';
 import { useAuth } from '../../context/AuthContext';
+import Project from './Project';
 
 function Dashboard() {
 	const [activeTab, setActiveTab] = useState('projects');
@@ -65,24 +66,11 @@ function Dashboard() {
 				</div>
 			</div>
 
-			<div className="bg-[#2D2D2D] rounded-lg p-6">
-				<div className="flex items-center gap-4 mb-4">
-					<div className="w-12 h-12 bg-purple-900 rounded flex items-center justify-center text-xl">
-						P
-					</div>
-					<div>
-						<h3 className="text-lg font-semibold">PakEVS</h3>
-						<p className="text-sm text-gray-400">Private Project</p>
-					</div>
-				</div>
-				<div className="flex gap-2">
-					<div className="w-2 h-2 bg-gray-500 rounded-full"></div>
-					<div className="w-2 h-2 bg-gray-500 rounded-full"></div>
-					<div className="w-2 h-2 bg-gray-500 rounded-full"></div>
-					<div className="w-2 h-2 bg-gray-500 rounded-full"></div>
-					<div className="w-2 h-2 bg-gray-500 rounded-full"></div>
-				</div>
+			<div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4'>
+				<Project name={"PakEVS"} description={"This is a good project"} />
+				<Project name={"PakEVS"} description={"This is a good project"} />
 			</div>
+
 		</Layout>
 	);
 }
