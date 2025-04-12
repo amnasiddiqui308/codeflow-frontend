@@ -1,6 +1,6 @@
 import React from "react";
 import Dashboard from "./pages/dashboard/Dashboard";
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from "./context/AuthContext";
 import LoadingRoute from "./components/layouts/LoadingRoute";
 import { Project } from "./pages/project/Project";
@@ -26,7 +26,7 @@ function App() {
 					</Route>
 
 					{/* Redirect any unknown routes */}
-					<Route path="*" element={<Navigate to="/" />} />
+					<Route path="/*" element={<div>Not Found</div>} /> {/* You can replace this with a 404 page */}
 				</Routes>
 			</AuthProvider>
 		</Router>

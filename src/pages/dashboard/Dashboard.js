@@ -1,9 +1,14 @@
 import React, { useState } from 'react';
 import { Plus, Filter } from 'lucide-react';
 import { Layout } from '../../components/layouts/DashboardLayout';
+import { useAuth } from '../../context/AuthContext';
 
 function Dashboard() {
 	const [activeTab, setActiveTab] = useState('projects');
+
+	const { currentUser, logout } = useAuth();
+
+	if (!currentUser) return null;
 
 	return (
 		<Layout>
@@ -20,8 +25,8 @@ function Dashboard() {
 				<div className="flex gap-6">
 					<button
 						className={`pb-2 px-1 text-sm ${activeTab === 'projects'
-								? 'text-white border-b-2 border-[#0078D4]'
-								: 'text-gray-400 hover:text-white'
+							? 'text-white border-b-2 border-[#0078D4]'
+							: 'text-gray-400 hover:text-white'
 							}`}
 						onClick={() => setActiveTab('projects')}
 					>
@@ -29,8 +34,8 @@ function Dashboard() {
 					</button>
 					<button
 						className={`pb-2 px-1 text-sm ${activeTab === 'work'
-								? 'text-white border-b-2 border-[#0078D4]'
-								: 'text-gray-400 hover:text-white'
+							? 'text-white border-b-2 border-[#0078D4]'
+							: 'text-gray-400 hover:text-white'
 							}`}
 						onClick={() => setActiveTab('work')}
 					>
@@ -38,8 +43,8 @@ function Dashboard() {
 					</button>
 					<button
 						className={`pb-2 px-1 text-sm ${activeTab === 'pull'
-								? 'text-white border-b-2 border-[#0078D4]'
-								: 'text-gray-400 hover:text-white'
+							? 'text-white border-b-2 border-[#0078D4]'
+							: 'text-gray-400 hover:text-white'
 							}`}
 						onClick={() => setActiveTab('pull')}
 					>

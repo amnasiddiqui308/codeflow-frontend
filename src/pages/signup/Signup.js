@@ -24,6 +24,8 @@ const SignupPage = () => {
 
 	const handleSubmit = async (e) => {
 		e.preventDefault();
+		const image = ''; // Placeholder for image upload logic
+		const name = fullName;
 		const success = await register({ name, username, password, image });
 		if (success) {
 		  navigate('/dashboard');
