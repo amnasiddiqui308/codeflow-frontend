@@ -1,11 +1,52 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Layout } from '../../components/layouts/ProjectLayout';
 import { Star, Users, Settings, ChevronDown, Maximize2, Filter } from 'lucide-react';
 import { KanbanBoard } from './KanbanBoard';
+import { useParams } from 'react-router-dom';
+import api from '../../services/api';
+
 
 export function Board() {
+  const { projectid, boardid } = useParams(); // Get the project ID and board ID from the URL
+  const [data, setData] = useState({
+    project: null,
+    board: null,
+    repoId: null,
+  });
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const r1 = await api.get(`/projects/${projectid}`);
+        const r2 = await api.get(`/boards/${projectid}`);
+        setData({
+          project: r1.data.project,
+          board: r2.data.kanban,
+          repoId: null,
+        })
+      } catch (error) {
+        console.error('Error fetching project:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [])
+
+
+  if (loading) return (
+    <div className="min-h-screen bg-[#1E1E1E] text-white flex">
+      <div className="flex-1 flex items-center justify-center">
+        <div className="loader">Loading...</div>
+      </div>
+    </div>
+  );
+
   return (
-    <Layout>
+    <Layout project={data.project} board={data.board}>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">

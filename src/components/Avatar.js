@@ -12,7 +12,7 @@ const darkColors = [
     '#422006', // amber-900
 ];
 
-export const Avatar = ({ name }) => {
+export const Avatar = ({ name, size }) => {
     const color = React.useMemo(() => {
         // Choose consistent color for the same name, or random if you prefer
         const index = Math.abs(name?.charCodeAt(0) || 0) % darkColors.length;
@@ -23,7 +23,7 @@ export const Avatar = ({ name }) => {
 
     return (
         <div
-            className="w-12 h-12 rounded flex items-center justify-center text-xl font-semibold text-white"
+            className={`w-${size} h-${size} rounded flex items-center justify-center text-xl font-semibold text-white`}
             style={{ backgroundColor: color }}
         >
             {firstLetter}

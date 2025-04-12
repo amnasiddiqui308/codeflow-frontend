@@ -3,7 +3,7 @@ import { Layout } from '../../components/layouts/ProjectLayout';
 import { Star, Users, GitBranch, Plus } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import api from '../../services/api';
-
+import { Avatar } from '../../components/Avatar';
 
 export function Project() {
   const { projectid } = useParams(); // Get the project ID from the URL
@@ -36,24 +36,22 @@ export function Project() {
     fetchData();
   }, [])
 
-  console.log(data);
   
-  if (loading) return <p>Loading...</p>;
+  if (loading) return (
+    <div className="min-h-screen bg-[#1E1E1E] text-white flex">
+      <div className="flex-1 flex items-center justify-center">
+        <div className="loader">Loading...</div>
+      </div>
+    </div>
+  );
   return (
-    <Layout projectId={data.project._id} boardId={data.board._id}>
+    <Layout project={data.project} board={data.board}>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-purple-900 rounded flex items-center justify-center text-2xl">
-            P
-          </div>
+          <Avatar name={data.project.name} size={12} />
           <div>
-            <h1 className="text-2xl font-semibold">PakEVS</h1>
-            <div className="flex items-center gap-2 text-gray-400">
-              <span className="flex items-center gap-1">
-                <Users size={14} />
-                Private
-              </span>
-            </div>
+            <h1 className="text-2xl font-semibold">{data.project.name}</h1>
+
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -69,11 +67,8 @@ export function Project() {
       <div className="grid grid-cols-3 gap-6">
         <div className="col-span-2 bg-[#2D2D2D] rounded-lg p-6">
           <h2 className="text-xl font-semibold mb-4">About this project</h2>
-          <p className="text-gray-400 mb-4">Help others get on board!</p>
-          <p className="text-gray-400">Describe your project and make it easier for other people to understand it.</p>
-          <button className="mt-4 text-white bg-[#3D3D3D] hover:bg-[#4D4D4D] px-4 py-2 rounded flex items-center gap-2">
-            <Plus size={14} /> Add Project Description
-          </button>
+          <p className="text-gray-400">{data.project.description ? data.project.description : "Describe your project and make it easier for other people to understand it."}</p>
+
         </div>
 
         <div className="bg-[#2D2D2D] rounded-lg p-6">

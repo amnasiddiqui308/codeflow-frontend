@@ -1,8 +1,9 @@
 import React from 'react';
 import { Home, LayoutDashboard, GitBranch, Grid2X2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { Avatar } from './Avatar';
 
-export function Sidebar({ path, projectId, boardId }) {
+export function Sidebar({ path, project, board }) {
 
 
     const normalStyle = "w-full text-left px-3 py-2 text-sm text-gray-400 hover:text-white rounded flex items-center gap-2";
@@ -11,10 +12,8 @@ export function Sidebar({ path, projectId, boardId }) {
     return (
         <div className="w-64 bg-[#252526] border-r border-[#333]">
             <div className="p-3 bg-[#2D2D2D] border-b border-[#333] flex items-center gap-2">
-                <div className="w-8 h-8 bg-purple-900 rounded flex items-center justify-center text-xl">
-                    P
-                </div>
-                <span className="text-sm">PakEVS</span>
+                <Avatar name={project.name} size={8} />
+                <span className="text-sm">{project.name}</span>
             </div>
 
             <nav className="flex-1 p-2">
@@ -28,16 +27,16 @@ export function Sidebar({ path, projectId, boardId }) {
                         </Link>
                     </li>
                     <li>
-                        <Link to={`/project/${projectId}`}>
-                            <button className={path === `/project/${projectId}` ? activeStyle : normalStyle} >
+                        <Link to={`/project/${project._id}`}>
+                            <button className={path === `/project/${project._id}` ? activeStyle : normalStyle} >
                                 <Home size={16} />
                                 Overview
                             </button>
                         </Link>
                     </li>
                     <li>
-                        <Link to={`/project/${projectId}/board/${boardId}`}>
-                            <button className={path === `/project/${projectId}/board/${boardId}` ? activeStyle : normalStyle} >
+                        <Link to={`/project/${project._id}/board/${board._id}`}>
+                            <button className={path === `/project/${project._id}/board/${board._id}` ? activeStyle : normalStyle} >
                                 <LayoutDashboard size={16} />
                                 Boards
                             </button>

@@ -82,7 +82,7 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
     return (
         <div className="bg-[#2D2D2D] rounded-sm p-6 w-full shadow-md hover:shadow-lg transition-shadow duration-300 relative">
             <div className="flex items-center gap-4 mb-4">
-                <Avatar name={name} />
+                <Avatar name={name} size={12} />
                 <div>
                     <Link to={`/project/${id}`} >
                         <h3 className="text-lg font-semibold hover:cursor-pointer hover:underline">{name}</h3>
