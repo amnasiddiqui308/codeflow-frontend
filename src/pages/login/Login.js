@@ -87,7 +87,7 @@ const SignupPage = () => {
 							type="submit"
 							className="w-full bg-[#0078D4] hover:bg-[#106EBE] text-white font-medium py-2 px-4 rounded-md focus:outline-none focus:ring-2 focus:ring-[#0078D4] focus:ring-offset-2 focus:ring-offset-gray-900"
 						>
-							Create account
+							Login
 						</button>
 					</form>
 
