@@ -1,7 +1,7 @@
 import React from 'react';
 import { Grid2X2 } from 'lucide-react';
-import { getAvatar } from '../../utils/utitlity';
-import { useAuth } from '../../context/AuthContext';
+import { getAvatar } from '../utils/utitlity';
+import { useAuth } from '../context/AuthContext';
 
 
 export function Sidebar() {

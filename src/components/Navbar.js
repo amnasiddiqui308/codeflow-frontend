@@ -1,6 +1,6 @@
 import React from 'react';
 import { User2, LogOut } from 'lucide-react';
-const { useAuth } = require('../../context/AuthContext');
+const { useAuth } = require('../context/AuthContext');
 
 export function Navbar() {
   const { currentUser, logout } = useAuth();

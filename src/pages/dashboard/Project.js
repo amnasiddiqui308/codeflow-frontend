@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Trash2, SquareArrowUp, AlertCircle } from "lucide-react";
+import { Avatar } from "../../components/Avatar";
 
 const Project = ({ id, name, description, onDelete, onUpdate }) => {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -80,9 +81,7 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
     return (
         <div className="bg-[#2D2D2D] rounded-sm p-6 w-full shadow-md hover:shadow-lg transition-shadow duration-300 relative">
             <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 bg-purple-900 rounded flex items-center justify-center text-xl">
-                    P
-                </div>
+                <Avatar name={name} />
                 <div>
                     <h3 className="text-lg font-semibold hover:cursor-pointer hover:underline">{name}</h3>
                     <p className="text-sm text-gray-400">{description}</p>

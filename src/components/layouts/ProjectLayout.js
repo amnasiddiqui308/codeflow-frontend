@@ -1,6 +1,6 @@
 import React from 'react';
-import { Navbar } from './Navbar';
-import { Sidebar } from './ProjectSidebar';
+import { Navbar } from '../Navbar';
+import { Sidebar } from '../ProjectSidebar';
 import { useLocation } from 'react-router-dom';
 
 

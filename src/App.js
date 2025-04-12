@@ -2,7 +2,7 @@ import React from "react";
 import Dashboard from "./pages/dashboard/Dashboard";
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from "./context/AuthContext";
-import LoadingRoute from "./components/layouts/LoadingRoute";
+import LoadingRoute from "./components/LoadingRoute";
 import { Project } from "./pages/project/Project";
 import { Board } from "./pages/kanban/Board";
 import LoginPage from "./pages/login/Login";
