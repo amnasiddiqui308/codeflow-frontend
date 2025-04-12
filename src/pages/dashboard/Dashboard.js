@@ -14,7 +14,7 @@ function Dashboard() {
 	return (
 		<Layout>
 			<div className="flex items-center justify-between mb-6">
-				<h1 className="text-2xl">daniyalfaraz2003</h1>
+				<h1 className="text-2xl">Welcome Back <span className='font-bold'>{currentUser.name}!</span></h1>
 				<button className="bg-[#0078D4] hover:bg-[#106EBE] px-4 py-2 rounded flex items-center gap-2">
 					<Plus size={16} />
 					New project

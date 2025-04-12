@@ -27,7 +27,7 @@ export const AuthProvider = ({ children }) => {
                 if (token) {
                     axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
                     const res = await axios.get('/auth/me');
-                    setCurrentUser(res.data);
+                    setCurrentUser(res.data.user);
                 }
             } catch (err) {
                 console.error('Auth check error:', err);
