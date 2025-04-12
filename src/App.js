@@ -21,8 +21,8 @@ function App() {
 					{/* Protected Routes */}
 					<Route element={<LoadingRoute />}>
 						<Route path="/dashboard" element={<Dashboard />} />
-						<Route path="/project" element={<Project />} />
-						<Route path="/board" element={<Board />} />
+						<Route path="/project/:projectid" element={<Project />} />
+						<Route path="/project/:projectid/board/:boardid" element={<Board />} />
 					</Route>
 
 					{/* Redirect any unknown routes */}

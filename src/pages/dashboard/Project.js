@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Trash2, SquareArrowUp, AlertCircle } from "lucide-react";
 import { Avatar } from "../../components/Avatar";
+import { Link } from "react-router-dom";
 
 const Project = ({ id, name, description, onDelete, onUpdate }) => {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -83,19 +84,21 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
             <div className="flex items-center gap-4 mb-4">
                 <Avatar name={name} />
                 <div>
-                    <h3 className="text-lg font-semibold hover:cursor-pointer hover:underline">{name}</h3>
+                    <Link to={`/project/${id}`} >
+                        <h3 className="text-lg font-semibold hover:cursor-pointer hover:underline">{name}</h3>
+                    </Link>
                     <p className="text-sm text-gray-400">{description}</p>
                 </div>
             </div>
 
             <div className="flex justify-end gap-2">
-                <button 
+                <button
                     className="p-1 hover:bg-[#3D3D3D] rounded transition-all"
                     onClick={handleDeleteClick}
                 >
                     <Trash2 size={18} className="text-gray-400 hover:text-red-500" />
                 </button>
-                <button 
+                <button
                     className="p-1 hover:bg-[#3D3D3D] rounded transition-all"
                     onClick={handleUpdateClick}
                 >
@@ -111,19 +114,19 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
                             <AlertCircle size={24} className="text-red-500" />
                             <h3 className="text-lg font-semibold">Delete Project</h3>
                         </div>
-                        
+
                         <p className="text-gray-300 mb-6">
                             Are you sure you want to delete "{name}"? This action cannot be undone.
                         </p>
-                        
+
                         <div className="flex justify-end gap-3">
-                            <button 
+                            <button
                                 className="px-4 py-2 rounded bg-[#3D3D3D] hover:bg-[#4D4D4D] text-gray-300"
                                 onClick={handleCancelDelete}
                             >
                                 Cancel
                             </button>
-                            <button 
+                            <button
                                 className="px-4 py-2 rounded bg-red-600 hover:bg-red-700 text-white"
                                 onClick={handleConfirmDelete}
                             >
@@ -141,13 +144,13 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
                         <div className="mb-4">
                             <h3 className="text-lg font-semibold">Update Project</h3>
                         </div>
-                        
+
                         {error && (
                             <div className="mb-4 p-2 bg-red-900 bg-opacity-30 border border-red-700 rounded text-red-300 text-sm">
                                 {error}
                             </div>
                         )}
-                        
+
                         <form>
                             <div className="mb-4">
                                 <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
@@ -163,7 +166,7 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
                                     placeholder="Enter project name"
                                 />
                             </div>
-                            
+
                             <div className="mb-6">
                                 <label htmlFor="description" className="block text-sm font-medium text-gray-300 mb-1">
                                     Description
@@ -178,16 +181,16 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
                                     placeholder="Enter project description"
                                 />
                             </div>
-                            
+
                             <div className="flex justify-end gap-3">
-                                <button 
+                                <button
                                     type="button"
                                     className="px-4 py-2 rounded bg-[#3D3D3D] hover:bg-[#4D4D4D] text-gray-300"
                                     onClick={handleCancelUpdate}
                                 >
                                     Cancel
                                 </button>
-                                <button 
+                                <button
                                     type="button"
                                     className="px-4 py-2 rounded bg-[#0078D4] hover:bg-[#106EBE] text-white"
                                     onClick={handleConfirmUpdate}

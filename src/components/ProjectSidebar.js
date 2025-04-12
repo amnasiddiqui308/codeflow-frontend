@@ -2,7 +2,7 @@ import React from 'react';
 import { Home, LayoutDashboard, GitBranch, Grid2X2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-export function Sidebar({ path }) {
+export function Sidebar({ path, projectId, boardId }) {
 
 
     const normalStyle = "w-full text-left px-3 py-2 text-sm text-gray-400 hover:text-white rounded flex items-center gap-2";
@@ -28,23 +28,23 @@ export function Sidebar({ path }) {
                         </Link>
                     </li>
                     <li>
-                        <Link to="/project">
-                            <button className={path === '/project' ? activeStyle : normalStyle} >
+                        <Link to={`/project/${projectId}`}>
+                            <button className={path === `/project/${projectId}` ? activeStyle : normalStyle} >
                                 <Home size={16} />
                                 Overview
                             </button>
                         </Link>
                     </li>
                     <li>
-                        <Link to="/board">
-                            <button className={path === '/board' ? activeStyle : normalStyle} >
+                        <Link to={`/project/${projectId}/board/${boardId}`}>
+                            <button className={path === `/project/${projectId}/board/${boardId}` ? activeStyle : normalStyle} >
                                 <LayoutDashboard size={16} />
                                 Boards
                             </button>
                         </Link>
                     </li>
                     <li>
-                        <button className={path === 'repository' ? activeStyle : normalStyle} >
+                        <button className={path === '/repository' ? activeStyle : normalStyle} >
                             <GitBranch size={16} />
                             Repos
                         </button>

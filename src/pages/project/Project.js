@@ -1,10 +1,46 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Layout } from '../../components/layouts/ProjectLayout';
 import { Star, Users, GitBranch, Plus } from 'lucide-react';
+import { useParams } from 'react-router-dom';
+import api from '../../services/api';
+
 
 export function Project() {
+  const { projectid } = useParams(); // Get the project ID from the URL
+
+  const [data, setData] = useState({
+    project: null,
+    board: null,
+    repoId: null,
+  });
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const r1 = await api.get(`/projects/${projectid}`);
+        const r2 = await api.get(`/boards/${projectid}`);
+        setData({
+          project: r1.data.project,
+          board: r2.data.kanban,
+          repoId: null,
+        })
+      } catch (error) {
+        console.error('Error fetching project:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [])
+
+  console.log(data);
+  
+  if (loading) return <p>Loading...</p>;
   return (
-    <Layout>
+    <Layout projectId={data.project._id} boardId={data.board._id}>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 bg-purple-900 rounded flex items-center justify-center text-2xl">
@@ -49,7 +85,7 @@ export function Project() {
               <option>Last 90 days</option>
             </select>
           </div>
-          
+
           <div className="space-y-4">
             <div>
               <h3 className="text-sm text-gray-400 mb-2">Repos</h3>
