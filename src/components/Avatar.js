@@ -23,7 +23,8 @@ export const Avatar = ({ name, size }) => {
 
     return (
         <div
-            className={`w-${size} h-${size} rounded flex items-center justify-center text-xl font-semibold text-white`}
+            // className={`w-${size} h-${size} rounded flex items-center justify-center text-xl font-semibold text-white`}
+            className={`${size === 12 ? "w-12 h-12" : "w-8 h-8"} rounded flex items-center justify-center text-xl font-semibold text-white`}
             style={{ backgroundColor: color }}
         >
             {firstLetter}
