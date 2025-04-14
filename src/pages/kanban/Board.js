@@ -50,11 +50,9 @@ export function Board() {
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-xl font-semibold">PakEVS Team</span>
-            <ChevronDown size={20} className="text-gray-400" />
+            <span className="text-xl font-semibold">{data.project.name} Team</span>
           </div>
           <div className="flex items-center gap-2">
-            <Star size={16} className="text-gray-400" />
             <Users size={16} className="text-gray-400" />
           </div>
         </div>

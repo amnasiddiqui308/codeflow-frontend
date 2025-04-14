@@ -41,8 +41,14 @@ export function KanbanBoard() {
 		}
 	};
 
-	const deleteTask = (taskId) => {
+	const deleteTask = async (taskId) => {
 		setTasks(tasks.filter(task => task._id !== taskId));
+
+		try {
+			await api.delete(`/task/${taskId}`);
+		} catch (error) {
+			console.error('Error deleting task:', error);
+		}
 	};
 
 	const columns = [
@@ -57,7 +63,7 @@ export function KanbanBoard() {
 		setActiveTask(draggedTask);
 	};
 
-	const handleDragEnd = (event) => {
+	const handleDragEnd = async (event) => {
 		
 		setActiveTask(null);
 		const { active, over } = event;
@@ -75,6 +81,12 @@ export function KanbanBoard() {
 		setTasks(tasks.map(task =>
 			task._id === activeTaskId ? { ...task, status: newStatus } : task
 		));
+
+		try {
+			await api.put(`/task/status/${activeTaskId}`, { status: newStatus });
+		} catch (error) {
+			console.error('Error updating task status:', error);
+		}
 	};
 
 	return (
