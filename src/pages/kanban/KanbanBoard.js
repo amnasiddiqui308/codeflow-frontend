@@ -42,7 +42,7 @@ export function KanbanBoard() {
 	};
 
 	const deleteTask = (taskId) => {
-		setTasks(tasks.filter(task => task.id !== taskId));
+		setTasks(tasks.filter(task => task._id !== taskId));
 	};
 
 	const columns = [
@@ -53,18 +53,19 @@ export function KanbanBoard() {
 
 	const handleDragStart = (event) => {
 		const { active } = event;
-		const draggedTask = tasks.find(task => task._id === active._id);
+		const draggedTask = tasks.find(task => task._id === active.id);
 		setActiveTask(draggedTask);
 	};
 
 	const handleDragEnd = (event) => {
+		
 		setActiveTask(null);
 		const { active, over } = event;
 
 		if (!over) return;
 
-		const activeTaskId = active._id;
-		const newStatus = over._id;
+		const activeTaskId = active.id;
+		const newStatus = over.id;
 
 		// Don't do anything if dropped in the same column
 		const task = tasks.find(t => t._id === activeTaskId);
