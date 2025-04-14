@@ -99,7 +99,7 @@ export function KanbanColumn({ title, tasks, onAddTask, onDeleteTask }) {
 				)}
 
 				{tasks.map((task, index) => (
-					<Task id={task.id} title={task.title} description={task.description} status={task.status} onDeleteTask={onDeleteTask} key={index} />
+					<Task id={task._id} title={task.title} description={task.description} status={task.status} onDeleteTask={onDeleteTask} key={index} />
 				))}
 			</div>
 

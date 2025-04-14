@@ -3,6 +3,7 @@ import { Eye, EyeOff } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
+import logo from "../../assets/logo.png";
 
 const SignupPage = () => {
 	const [username, setUsername] = useState('');
@@ -33,7 +34,7 @@ const SignupPage = () => {
 			<div className="flex-1 flex items-center justify-center">
 				<div className="w-full max-w-md p-8">
 					<div className="text-center mb-8">
-						<img src='logo.png' alt='logo' className="w-16 h-16 rounded-md flex items-center justify-center text-white text-2xl font-semibold mx-auto mb-4" />
+						<img src={logo} alt='logo' className="w-16 h-16 rounded-md flex items-center justify-center text-white text-2xl font-semibold mx-auto mb-4" />
 
 						<h1 className="text-2xl font-bold">Login to your account</h1>
 						<p className="text-gray-400 mt-2">Welcome Back!</p>
