@@ -111,7 +111,7 @@ export function Project() {
     try {
       // This is a placeholder for the actual API call
       // Replace with your actual API call to invite users
-      await inviteUserToProject(username, projectid);
+      const response = await api.post(`/projects/collaborator/${projectid}`, { username });
       
       // If successful:
       setShowInviteModal(false);
@@ -121,10 +121,8 @@ export function Project() {
       // Handle different error types
       if (error.response && error.response.status === 404) {
         setError('User not found. Please check the username and try again.');
-      } else if (error.response && error.response.status === 409) {
-        setError('User is already a member of this project.');
       } else {
-        setError('Failed to invite user. Please try again later.');
+        setError(error.response.data.error || 'An error occurred while inviting the user.');
       }
       console.error('Error inviting user:', error);
     } finally {
@@ -132,30 +130,6 @@ export function Project() {
     }
   };
 
-  // Placeholder function for the API call
-  const inviteUserToProject = async (username, projectId) => {
-    // This is where you would make your actual API call
-    // Example:
-    // return api.post(`/projects/${projectId}/invite`, { username });
-    
-    // For demonstration, we'll simulate an API call with a promise
-    return new Promise((resolve, reject) => {
-      setTimeout(() => {
-        // Simulate success most of the time
-        if (Math.random() > 0.9) {
-          resolve({ status: 200, data: { message: 'User invited successfully' } });
-        } else {
-          // Simulate a user not found error
-          reject({
-            response: {
-              status: 404,
-              data: { message: 'User not found' }
-            }
-          });
-        }
-      }, 1000);
-    });
-  };
   
   if (loading) return (
     <div className="min-h-screen bg-[#1E1E1E] text-white flex">
