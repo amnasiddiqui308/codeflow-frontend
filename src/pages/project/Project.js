@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Layout } from '../../components/layouts/ProjectLayout';
-import { Star, Users, GitBranch, Plus, X, Search } from 'lucide-react';
+import { Star, Users, GitBranch, Plus, X, Search, GitCommit, FileText, CheckCircle, Clock, AlertCircle } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import api from '../../services/api';
 import { Avatar } from '../../components/Avatar';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
 export function Project() {
   const { projectid } = useParams(); // Get the project ID from the URL
@@ -14,11 +15,23 @@ export function Project() {
     repoId: null,
   });
 
+  const [stats, setStats] = useState({
+    commits: 0,
+    files: 0,
+    collaborators: 0,
+    totalTasks: 0,
+    doneTasks: 0,
+    todoTasks: 0,
+    doingTasks: 0
+  });
+
   const [loading, setLoading] = useState(true);
+  const [statsLoading, setStatsLoading] = useState(true);
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [username, setUsername] = useState('');
   const [error, setError] = useState('');
   const [inviteLoading, setInviteLoading] = useState(false);
+  const [timeFrame, setTimeFrame] = useState('7days');
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,7 +42,7 @@ export function Project() {
           project: r1.data.project,
           board: r2.data.kanban,
           repoId: null,
-        })
+        });
       } catch (error) {
         console.error('Error fetching project:', error);
       } finally {
@@ -39,6 +52,51 @@ export function Project() {
 
     fetchData();
   }, [projectid]);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      setStatsLoading(true);
+      try {
+        // Fetch all stats in parallel
+        const [
+          commitsRes,
+          filesRes,
+          collaboratorsRes,
+          tasksRes,
+          doneTasksRes,
+          todoTasksRes,
+          doingTasksRes
+        ] = await Promise.all([
+          api.get(`/projects/stats/commits/${projectid}`),
+          api.get(`/projects/stats/files/${projectid}`),
+          api.get(`/projects/stats/collaborators/${projectid}`),
+          api.get(`/projects/stats/tasks/${projectid}`),
+          api.get(`/projects/stats/done/${projectid}`),
+          api.get(`/projects/stats/todo/${projectid}`),
+          api.get(`/projects/stats/doing/${projectid}`)
+        ]);
+
+        
+        setStats({
+          commits: commitsRes.data.total,
+          files: filesRes.data.total,
+          collaborators: collaboratorsRes.data.total,
+          totalTasks: tasksRes.data.total,
+          doneTasks: doneTasksRes.data.total,
+          todoTasks: todoTasksRes.data.total,
+          doingTasks: doingTasksRes.data.total
+        });
+      } catch (error) {
+        console.error('Error fetching stats:', error);
+      } finally {
+        setStatsLoading(false);
+      }
+    };
+
+    if (projectid) {
+      fetchStats();
+    }
+  }, [projectid, timeFrame]);
 
   const handleInviteUser = async (e) => {
     e.preventDefault();
@@ -107,6 +165,13 @@ export function Project() {
     </div>
   );
 
+  // Prepare data for the pie chart
+  const taskStatusData = [
+    { name: 'To Do', value: stats.todoTasks, color: '#F59E0B' },
+    { name: 'In Progress', value: stats.doingTasks, color: '#3B82F6' },
+    { name: 'Done', value: stats.doneTasks, color: '#10B981' }
+  ].filter(item => item.value > 0);
+
   return (
     <Layout project={data.project} board={data.board}>
       <div className="flex items-center justify-between mb-6">
@@ -138,25 +203,122 @@ export function Project() {
         <div className="bg-[#2D2D2D] rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold">Project stats</h2>
-            <select className="bg-[#3C3C3C] border border-[#444] rounded px-2 py-1 text-sm">
-              <option>Last 7 days</option>
-              <option>Last 30 days</option>
-              <option>Last 90 days</option>
+            <select 
+              className="bg-[#3C3C3C] border border-[#444] rounded px-2 py-1 text-sm"
+              value={timeFrame}
+              onChange={(e) => setTimeFrame(e.target.value)}
+            >
+              <option value="7days">Last 7 days</option>
+              <option value="30days">Last 30 days</option>
+              <option value="90days">Last 90 days</option>
             </select>
           </div>
 
-          <div className="space-y-4">
-            <div>
-              <h3 className="text-sm text-gray-400 mb-2">Repos</h3>
-              <div className="flex justify-between items-center">
-                <div className="flex items-center gap-2">
-                  <GitBranch size={16} className="text-gray-400" />
-                  <span>Pull requests opened</span>
-                </div>
-                <span>0</span>
-              </div>
+          {statsLoading ? (
+            <div className="flex justify-center items-center h-40">
+              <div className="w-6 h-6 border-2 border-t-transparent border-white rounded-full animate-spin"></div>
             </div>
-          </div>
+          ) : (
+            <div className="space-y-4">
+              <div>
+                <h3 className="text-sm text-gray-400 mb-2">Repository</h3>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-2">
+                      <GitCommit size={16} className="text-gray-400" />
+                      <span>Total commits</span>
+                    </div>
+                    <span>{stats.commits}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-2">
+                      <FileText size={16} className="text-gray-400" />
+                      <span>Total files</span>
+                    </div>
+                    <span>{stats.files}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm text-gray-400 mb-2">Team</h3>
+                <div className="flex justify-between items-center">
+                  <div className="flex items-center gap-2">
+                    <Users size={16} className="text-gray-400" />
+                    <span>Collaborators</span>
+                  </div>
+                  <span>{stats.collaborators}</span>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-sm text-gray-400 mb-2">Tasks</h3>
+                <div className="space-y-2">
+                  <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-2">
+                      <AlertCircle size={16} className="text-[#F59E0B]" />
+                      <span>To Do</span>
+                    </div>
+                    <span>{stats.todoTasks}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-2">
+                      <Clock size={16} className="text-[#3B82F6]" />
+                      <span>In Progress</span>
+                    </div>
+                    <span>{stats.doingTasks}</span>
+                  </div>
+                  <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle size={16} className="text-[#10B981]" />
+                      <span>Done</span>
+                    </div>
+                    <span>{stats.doneTasks}</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Task Status Pie Chart */}
+              {stats.totalTasks > 0 && (
+                <div className="mt-6">
+                  <h3 className="text-sm text-gray-400 mb-2">Task Distribution</h3>
+                  <div className="h-48">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={taskStatusData}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={40}
+                          outerRadius={70}
+                          paddingAngle={5}
+                          dataKey="value"
+                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                          labelLine={false}
+                        >
+                          {taskStatusData.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                        <Tooltip 
+                          formatter={(value) => [`${value} tasks`, 'Count']}
+                          contentStyle={{ backgroundColor: '#3C3C3C', borderColor: '#444', borderRadius: '4px' }}
+                        />
+                      </PieChart>
+                    </ResponsiveContainer>
+                  </div>
+                  <div className="flex justify-center items-center gap-4 mt-2">
+                    {taskStatusData.map((entry, index) => (
+                      <div key={`legend-${index}`} className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: entry.color }}></div>
+                        <span className="text-xs">{entry.name}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
