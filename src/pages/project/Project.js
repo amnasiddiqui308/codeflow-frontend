@@ -174,6 +174,7 @@ export function Project() {
 
   return (
     <Layout project={data.project} board={data.board}>
+      {/* Project Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
           <Avatar name={data.project.name} size={12} />
@@ -194,12 +195,15 @@ export function Project() {
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-6">
+      {/* Top Row: Project Description and Stats */}
+      <div className="grid grid-cols-3 gap-6 mb-6">
+        {/* Project Description */}
         <div className="col-span-2 bg-[#2D2D2D] rounded-lg p-6">
           <h2 className="text-xl font-semibold mb-4">About this project</h2>
           <p className="text-gray-400">{data.project.description ? data.project.description : "Describe your project and make it easier for other people to understand it."}</p>
         </div>
 
+        {/* Project Stats */}
         <div className="bg-[#2D2D2D] rounded-lg p-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-semibold">Project stats</h2>
@@ -277,50 +281,77 @@ export function Project() {
                   </div>
                 </div>
               </div>
-              
-              {/* Task Status Pie Chart */}
-              {stats.totalTasks > 0 && (
-                <div className="mt-6">
-                  <h3 className="text-sm text-gray-400 mb-2">Task Distribution</h3>
-                  <div className="h-48">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <PieChart>
-                        <Pie
-                          data={taskStatusData}
-                          cx="50%"
-                          cy="50%"
-                          innerRadius={40}
-                          outerRadius={70}
-                          paddingAngle={5}
-                          dataKey="value"
-                          label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-                          labelLine={false}
-                        >
-                          {taskStatusData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={entry.color} />
-                          ))}
-                        </Pie>
-                        <Tooltip 
-                          formatter={(value) => [`${value} tasks`, 'Count']}
-                          contentStyle={{ backgroundColor: '#3C3C3C', borderColor: '#444', borderRadius: '4px' }}
-                        />
-                      </PieChart>
-                    </ResponsiveContainer>
-                  </div>
-                  <div className="flex justify-center items-center gap-4 mt-2">
-                    {taskStatusData.map((entry, index) => (
-                      <div key={`legend-${index}`} className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: entry.color }}></div>
-                        <span className="text-xs">{entry.name}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           )}
         </div>
       </div>
+
+      {/* Bottom Row: Task Distribution Chart */}
+      {stats.totalTasks > 0 && (
+        <div className="bg-[#2D2D2D] rounded-lg p-6">
+          <h2 className="text-xl font-semibold mb-4">Task Distribution</h2>
+          <div className="grid grid-cols-2 gap-6">
+            <div className="flex items-center justify-center">
+              <div className="h-64 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={taskStatusData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={90}
+                      paddingAngle={5}
+                      dataKey="value"
+                      label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                      labelLine={false}
+                    >
+                      {taskStatusData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip 
+                      formatter={(value) => [`${value} tasks`, 'Count']}
+                      contentStyle={{ backgroundColor: '#3C3C3C', borderColor: '#444', borderRadius: '4px' }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            <div className="flex flex-col justify-center">
+              <h3 className="text-lg font-medium mb-4">Task Status Overview</h3>
+              <div className="space-y-4">
+                {taskStatusData.map((entry, index) => (
+                  <div key={`stat-${index}`} className="flex items-center gap-3">
+                    <div className="w-4 h-4 rounded-full" style={{ backgroundColor: entry.color }}></div>
+                    <div className="flex-1">
+                      <div className="flex justify-between items-center">
+                        <span className="font-medium">{entry.name}</span>
+                        <span className="text-sm text-gray-300">{entry.value} tasks</span>
+                      </div>
+                      <div className="w-full bg-[#3C3C3C] h-2 rounded-full mt-1 overflow-hidden">
+                        <div 
+                          className="h-full rounded-full" 
+                          style={{ 
+                            width: `${Math.round((entry.value / stats.totalTasks) * 100)}%`,
+                            backgroundColor: entry.color 
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                <div className="mt-2 pt-2 border-t border-[#444]">
+                  <div className="flex justify-between items-center">
+                    <span className="font-medium">Total Tasks</span>
+                    <span className="text-sm text-gray-300">{stats.totalTasks}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Invite Modal */}
       {showInviteModal && (
