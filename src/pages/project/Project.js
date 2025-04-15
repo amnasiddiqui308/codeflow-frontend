@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Layout } from '../../components/layouts/ProjectLayout';
-import { Star, Users, GitBranch, Plus, X, Search, GitCommit, FileText, CheckCircle, Clock, AlertCircle } from 'lucide-react';
+import { Star, Users, X, Search, GitCommit, FileText, CheckCircle, Clock, AlertCircle } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import api from '../../services/api';
 import { Avatar } from '../../components/Avatar';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 
 export function Project() {
   const { projectid } = useParams(); // Get the project ID from the URL
