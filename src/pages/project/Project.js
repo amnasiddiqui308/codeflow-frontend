@@ -12,7 +12,7 @@ export function Project() {
   const [data, setData] = useState({
     project: null,
     board: null,
-    repoId: null,
+    repository: null,
   });
 
   const [stats, setStats] = useState({
@@ -38,11 +38,13 @@ export function Project() {
       try {
         const r1 = await api.get(`/projects/${projectid}`);
         const r2 = await api.get(`/boards/${projectid}`);
+        const r3 = await api.get(`/repositories/${projectid}`);
         setData({
           project: r1.data.project,
           board: r2.data.kanban,
-          repoId: null,
+          repository: r3.data.repository,
         });
+        
       } catch (error) {
         console.error('Error fetching project:', error);
       } finally {
@@ -147,7 +149,7 @@ export function Project() {
   ].filter(item => item.value > 0);
 
   return (
-    <Layout project={data.project} board={data.board}>
+    <Layout project={data.project} board={data.board} repository={data.repository}>
       {/* Project Header */}
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">

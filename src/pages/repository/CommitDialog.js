@@ -5,7 +5,7 @@ import { X } from 'lucide-react';
 
 export const CommitDialog = ({ isOpen, onClose, onCommit }) => {
   const [message, setMessage] = useState('');
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef(null);
 
   if (!isOpen) return null;
 

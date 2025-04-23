@@ -14,7 +14,7 @@ const FileExplorer = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [currentPath, setCurrentPath] = useState([]);
   const [sortOption, setSortOption] = useState('name');
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [sortDirection, setSortDirection] = useState('asc');
 
   const handleSearch = (query) => {
     setSearchQuery(query);

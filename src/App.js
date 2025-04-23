@@ -24,7 +24,7 @@ function App() {
 						<Route path="/dashboard" element={<Dashboard />} />
 						<Route path="/project/:projectid" element={<Project />} />
 						<Route path="/project/:projectid/board/:boardid" element={<Board />} />
-						<Route path="/repository" element={<Repository />} />
+						<Route path="/project/:projectid/repository/:repoid" element={<Repository />} />
 					</Route>
 
 					{/* Redirect any unknown routes */}

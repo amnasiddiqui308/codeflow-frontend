@@ -3,7 +3,7 @@ import { Home, LayoutDashboard, GitBranch, Grid2X2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Avatar } from './Avatar';
 
-export function Sidebar({ path, project, board }) {
+export function Sidebar({ path, project, board, repository }) {
 
 
     const normalStyle = "w-full text-left px-3 py-2 text-sm text-gray-400 hover:text-white rounded flex items-center gap-2";
@@ -43,10 +43,13 @@ export function Sidebar({ path, project, board }) {
                         </Link>
                     </li>
                     <li>
-                        <button className={path === '/repository' ? activeStyle : normalStyle} >
-                            <GitBranch size={16} />
-                            Repos
-                        </button>
+                        <Link to={`/project/${project._id}/repository/${repository._id}`}>
+
+                            <button className={path === `/project/${project._id}/repository/${repository._id}` ? activeStyle : normalStyle} >
+                                <GitBranch size={16} />
+                                Repos
+                            </button>
+                        </Link>
                     </li>
 
                 </ul>

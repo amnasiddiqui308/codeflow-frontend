@@ -11,7 +11,7 @@ export function Board() {
   const [data, setData] = useState({
     project: null,
     board: null,
-    repoId: null,
+    repository: null,
   });
 
   const [loading, setLoading] = useState(true);
@@ -21,10 +21,11 @@ export function Board() {
       try {
         const r1 = await api.get(`/projects/${projectid}`);
         const r2 = await api.get(`/boards/${projectid}`);
+        const r3 = await api.get(`/repositories/${projectid}`);
         setData({
           project: r1.data.project,
           board: r2.data.kanban,
-          repoId: null,
+          repository: r3.data.repository,
         })
       } catch (error) {
         console.error('Error fetching project:', error);
@@ -46,7 +47,7 @@ export function Board() {
   );
 
   return (
-    <Layout project={data.project} board={data.board}>
+    <Layout project={data.project} board={data.board} repository={data.repository}>
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">

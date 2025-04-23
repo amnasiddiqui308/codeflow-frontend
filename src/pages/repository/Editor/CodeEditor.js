@@ -1,6 +1,6 @@
 import React from 'react';
 import hljs from 'highlight.js';
-import 'highlight.js/styles/github-dark.css';
+import 'highlight.js/styles/vs2015.css';
 
 
 
