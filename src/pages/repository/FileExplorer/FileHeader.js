@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowUpDown, Clock } from 'lucide-react';
-import { SortOption } from '../../types/file';
 
 
 

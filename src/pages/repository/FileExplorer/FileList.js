@@ -1,6 +1,5 @@
 import React from 'react';
 import { FileRow } from './FileRow';
-import { File, SortOption } from '../../types/file';
 
 
 

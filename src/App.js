@@ -7,6 +7,7 @@ import { Project } from "./pages/project/Project";
 import { Board } from "./pages/kanban/Board";
 import LoginPage from "./pages/login/Login";
 import SignupPage from "./pages/signup/Signup";
+import Repository from "./pages/repository/Repository";
 
 function App() {
 
@@ -23,6 +24,7 @@ function App() {
 						<Route path="/dashboard" element={<Dashboard />} />
 						<Route path="/project/:projectid" element={<Project />} />
 						<Route path="/project/:projectid/board/:boardid" element={<Board />} />
+						<Route path="/repository" element={<Repository />} />
 					</Route>
 
 					{/* Redirect any unknown routes */}

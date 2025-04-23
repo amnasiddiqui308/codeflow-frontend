@@ -3,6 +3,7 @@ import { FileExplorer } from './FileExplorer';
 import { CodeEditor } from './Editor/CodeEditor';
 import { CommitDialog } from './CommitDialog';
 import { GitBranch } from 'lucide-react';
+import { Layout } from '../../components/layouts/ProjectLayout';
 
 // Sample data with file contents
 const demoFiles = [
@@ -66,7 +67,7 @@ function App() {
   }
 ];
 
-function App() {
+function Repository() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [isCommitDialogOpen, setIsCommitDialogOpen] = useState(false);
 
@@ -130,4 +131,4 @@ function App() {
   );
 }
 
-export default App;
+export default Repository;
