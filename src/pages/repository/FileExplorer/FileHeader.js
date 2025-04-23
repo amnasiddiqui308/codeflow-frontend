@@ -2,18 +2,14 @@ import React from 'react';
 import { ArrowUpDown, Clock } from 'lucide-react';
 import { SortOption } from '../../types/file';
 
-interface FileHeaderProps {
-  sortOption: SortOption;
-  sortDirection: 'asc' | 'desc';
-  onSort: (option: SortOption) => void;
-}
 
-export const FileHeader: React.FC<FileHeaderProps> = ({ 
+
+export const FileHeader = ({ 
   sortOption, 
   sortDirection, 
   onSort 
 }) => {
-  const renderSortIcon = (option: SortOption) => {
+  const renderSortIcon = (option) => {
     if (sortOption === option) {
       return (
         <ArrowUpDown 

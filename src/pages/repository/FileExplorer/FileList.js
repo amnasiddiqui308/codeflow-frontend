@@ -2,20 +2,15 @@ import React from 'react';
 import { FileRow } from './FileRow';
 import { File, SortOption } from '../../types/file';
 
-interface FileListProps {
-  files: File[];
-  sortOption: SortOption;
-  sortDirection: 'asc' | 'desc';
-  onFileClick: (file: File) => void;
-}
 
-export const FileList: React.FC<FileListProps> = ({ 
+
+export const FileList = ({ 
   files,
   sortOption,
   sortDirection,
   onFileClick,
 }) => {
-  const sortFiles = (a: File, b: File) => {
+  const sortFiles = (a, b) => {
     // Always sort folders first
     if (a.type === 'folder' && b.type !== 'folder') return -1;
     if (a.type !== 'folder' && b.type === 'folder') return 1;

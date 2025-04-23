@@ -3,30 +3,24 @@ import { FileHeader } from './FileHeader';
 import { FileList } from './FileList';
 import { SearchBar } from './SearchBar';
 import { Breadcrumb } from './Breadcrumb';
-import { File, SortOption } from '../../types/file';
 
-interface FileExplorerProps {
-  initialFiles?: File[];
-  onFileSelect?: (file: File) => void;
-  className?: string;
-}
 
-const FileExplorer: React.FC<FileExplorerProps> = ({ 
+const FileExplorer = ({ 
   initialFiles = [], 
   onFileSelect,
   className = ''
 }) => {
-  const [files, setFiles] = useState<File[]>(initialFiles);
+  const [files, setFiles] = useState(initialFiles);
   const [searchQuery, setSearchQuery] = useState('');
-  const [currentPath, setCurrentPath] = useState<string[]>([]);
-  const [sortOption, setSortOption] = useState<SortOption>('name');
+  const [currentPath, setCurrentPath] = useState([]);
+  const [sortOption, setSortOption] = useState('name');
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
 
-  const handleSearch = (query: string) => {
+  const handleSearch = (query) => {
     setSearchQuery(query);
   };
 
-  const handleSort = (option: SortOption) => {
+  const handleSort = (option) => {
     if (option === sortOption) {
       setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
     } else {
@@ -35,11 +29,11 @@ const FileExplorer: React.FC<FileExplorerProps> = ({
     }
   };
 
-  const handlePathChange = (path: string[]) => {
+  const handlePathChange = (path) => {
     setCurrentPath(path);
   };
 
-  const handleFileClick = (file: File) => {
+  const handleFileClick = (file) => {
     if (file.type === 'folder') {
       setCurrentPath([...currentPath, file.name]);
     } else if (onFileSelect) {

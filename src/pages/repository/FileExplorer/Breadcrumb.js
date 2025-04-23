@@ -1,13 +1,10 @@
 import React from 'react';
 import { ChevronRight, Home } from 'lucide-react';
 
-interface BreadcrumbProps {
-  path: string[];
-  onNavigate: (path: string[]) => void;
-}
 
-export const Breadcrumb: React.FC<BreadcrumbProps> = ({ path, onNavigate }) => {
-  const handleNavigate = (index: number) => {
+
+export const Breadcrumb = ({ path, onNavigate }) => {
+  const handleNavigate = (index) => {
     onNavigate(path.slice(0, index + 1));
   };
 

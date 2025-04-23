@@ -1,13 +1,9 @@
 import React from 'react';
 import { Search, X } from 'lucide-react';
 
-interface SearchBarProps {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder?: string;
-}
 
-export const SearchBar: React.FC<SearchBarProps> = ({ 
+
+export const SearchBar = ({ 
   value, 
   onChange, 
   placeholder = 'Search...' 

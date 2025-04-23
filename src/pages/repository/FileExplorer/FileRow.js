@@ -8,14 +8,9 @@ import {
   FileArchive,
   File as FileIcon
 } from 'lucide-react';
-import { File } from '../../types/file';
 
-interface FileRowProps {
-  file: File;
-  onClick: () => void;
-}
 
-export const FileRow: React.FC<FileRowProps> = ({ file, onClick }) => {
+export const FileRow = ({ file, onClick }) => {
   const getFileIcon = () => {
     if (file.type === 'folder') {
       return <Folder className="h-5 w-5 text-[#E6AA17]" />;
@@ -50,9 +45,9 @@ export const FileRow: React.FC<FileRowProps> = ({ file, onClick }) => {
     }
   };
 
-  const formatDate = (dateString: string) => {
+  const formatDate = (dateString) => {
     const date = new Date(dateString);
-    const options: Intl.DateTimeFormatOptions = { 
+    const options = { 
       year: 'numeric', 
       month: 'short', 
       day: 'numeric' 

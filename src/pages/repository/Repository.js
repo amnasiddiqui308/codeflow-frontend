@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { FileExplorer } from './components/FileExplorer';
-import { CodeEditor } from './components/Editor/CodeEditor';
-import { CommitDialog } from './components/CommitDialog';
-import { File } from './types/file';
+import { FileExplorer } from './FileExplorer';
+import { CodeEditor } from './Editor/CodeEditor';
+import { CommitDialog } from './CommitDialog';
 import { GitBranch } from 'lucide-react';
 
 // Sample data with file contents
-const demoFiles: File[] = [
+const demoFiles = [
   {
     name: 'example.ts',
     type: 'file',
@@ -68,16 +67,16 @@ function App() {
 ];
 
 function App() {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFile, setSelectedFile] = useState(null);
   const [isCommitDialogOpen, setIsCommitDialogOpen] = useState(false);
 
-  const handleFileSelect = (file: File) => {
+  const handleFileSelect = (file) => {
     if (file.type === 'file') {
       setSelectedFile(file);
     }
   };
 
-  const handleCommit = (file: File, message: string) => {
+  const handleCommit = (file, message) => {
     console.log('Committing file:', file);
     console.log('Commit message:', message);
     // Here you would typically handle the actual commit process

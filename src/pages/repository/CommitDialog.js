@@ -1,19 +1,15 @@
 import React, { useState, useRef } from 'react';
 import { X } from 'lucide-react';
 
-interface CommitDialogProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onCommit: (file: File, message: string) => void;
-}
 
-export const CommitDialog: React.FC<CommitDialogProps> = ({ isOpen, onClose, onCommit }) => {
+
+export const CommitDialog = ({ isOpen, onClose, onCommit }) => {
   const [message, setMessage] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const files = fileInputRef.current?.files;
     if (files && files[0] && message.trim()) {

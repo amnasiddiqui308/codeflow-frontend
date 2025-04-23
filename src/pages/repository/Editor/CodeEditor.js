@@ -2,12 +2,9 @@ import React from 'react';
 import hljs from 'highlight.js';
 import 'highlight.js/styles/github-dark.css';
 
-interface CodeEditorProps {
-  content: string;
-  language?: string;
-}
 
-export const CodeEditor: React.FC<CodeEditorProps> = ({ content, language = 'typescript' }) => {
+
+export const CodeEditor = ({ content, language = 'typescript' }) => {
   const highlighted = language 
     ? hljs.highlight(content, { language }).value 
     : hljs.highlightAuto(content).value;
