@@ -6,70 +6,13 @@ import { CommitDialog } from './CommitDialog';
 import { Layout } from '../../components/layouts/ProjectLayout';
 import { useParams } from 'react-router-dom';
 import api from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
 
-// Sample data with file contents
-const demoFiles = [
-  {
-    name: 'example.ts',
-    type: 'file',
-    lastChange: 'Jul 24, 2024',
-    commitHash: '2e4f27c8',
-    commitMessage: 'Add TypeScript example',
-    commits: 24,
-    content: `interface User {
-  id: number;
-  name: string;
-  email: string;
-}
 
-function getUser(id: number): Promise<User> {
-  return fetch(\`/api/users/\${id}\`)
-    .then(response => response.json());
-}`
-  },
-  {
-    name: 'styles.css',
-    type: 'file',
-    lastChange: 'Jul 24, 2024',
-    commitHash: '2e4f27c8',
-    commitMessage: 'Update styles',
-    commits: 18,
-    content: `.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem;
-}
-
-.button {
-  background: #0078D4;
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-}`
-  },
-  {
-    name: 'app.jsx',
-    type: 'file',
-    lastChange: 'Jul 29, 2024',
-    commitHash: '884ec357',
-    commitMessage: 'Add React component',
-    commits: 32,
-    content: `import React from 'react';
-
-function App() {
-  return (
-    <div className="container">
-      <h1>Welcome to My App</h1>
-      <button className="button">
-        Click me
-      </button>
-    </div>
-  );
-}`
-  }
-];
 
 function Repository() {
+  const { currentUser } = useAuth();
+  const [files, setFiles] = useState([]);
   const [selectedFile, setSelectedFile] = useState(null);
   const [isCommitDialogOpen, setIsCommitDialogOpen] = useState(false);
   const { projectid, repoid } = useParams(); // Get the project ID and board ID from the URL
@@ -102,12 +45,28 @@ function Repository() {
     fetchData();
   }, [])
 
+  useEffect(() => {
+    const getFiles = async () => {
+      try {
+        const response = await api.get(`/repositories/files/${repoid}`);
+        setFiles(response.data.files);
+      } catch (error) {
+        console.error('Error fetching files:', error);
+      }
+    }
+
+    getFiles();
+  }, [])
+
+
 
   const handleFileSelect = (file) => {
-    if (file.type === 'file') {
-      setSelectedFile(file);
-    }
+
+    setSelectedFile(file);
+
   };
+
+
 
   const handleCommit = (file, message) => {
     console.log('Committing file:', file);
@@ -129,7 +88,7 @@ function Repository() {
         <div className="flex-1 flex">
           <div className="w-[400px] border-r border-[#3E3E42]">
             <FileExplorer
-              initialFiles={demoFiles}
+              initialFiles={files}
               onFileSelect={handleFileSelect}
               className="h-full rounded-none border-0"
               setIsCommitDialogOpen={setIsCommitDialogOpen}
@@ -139,8 +98,8 @@ function Repository() {
             {selectedFile ? (
               <>
                 <div className="flex items-center justify-between px-6 py-3 border-b border-[#3E3E42]">
-                  <span className="text-[#CCCCCC]">{selectedFile.name}</span>
-                  
+                  <span className="text-[#CCCCCC]">{selectedFile.name} -- <span className="truncate text-[#BBBBBB]">{selectedFile.message}</span></span>
+                  <span className="text-[#CCCCCC]">Committed By: {selectedFile.userId.username}</span>
                 </div>
                 <div className="flex-1">
                   <CodeEditor

@@ -21,12 +21,12 @@ export const FileList = ({
         result = a.name.localeCompare(b.name);
         break;
       case 'lastChange':
-        result = new Date(a.lastChange).getTime() - new Date(b.lastChange).getTime();
+        result = new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
         break;
       case 'commits':
         // Assuming commits might be a string or number
-        const aCommits = typeof a.commits === 'string' ? a.commits : a.commits?.toString() || '';
-        const bCommits = typeof b.commits === 'string' ? b.commits : b.commits?.toString() || '';
+        const aCommits = typeof a.hash === 'string' ? a.hash : a.hash?.toString() || '';
+        const bCommits = typeof b.hash === 'string' ? b.hash : b.hash?.toString() || '';
         result = aCommits.localeCompare(bCommits);
         break;
       default:

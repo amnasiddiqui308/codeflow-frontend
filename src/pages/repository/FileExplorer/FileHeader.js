@@ -34,13 +34,13 @@ export const FileHeader = ({
         onClick={() => onSort('lastChange')}
       >
         <Clock className="mr-1 h-4 w-4" />
-        Last change {renderSortIcon('lastChange')}
+        Created {renderSortIcon('lastChange')}
       </div>
       <div 
         className="col-span-3 flex items-center cursor-pointer hover:text-white transition-colors duration-200"
         onClick={() => onSort('commits')}
       >
-        Commits {renderSortIcon('commits')}
+        Hash {renderSortIcon('commits')}
       </div>
     </div>
   );

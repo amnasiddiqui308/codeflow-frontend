@@ -67,13 +67,13 @@ export const FileRow = ({ file, onClick }) => {
         <span className="truncate">{file.name}</span>
       </div>
       <div className="col-span-3 flex items-center text-sm">
-        {formatDate(file.lastChange)}
+        {formatDate(file.createdAt)}
       </div>
       <div className="col-span-3 flex items-center text-sm">
         <span className="inline-block px-2 py-1 bg-[#37373D] rounded text-xs font-mono mr-2">
-          {file.commitHash?.substring(0, 8) || ''}
+          {file.hash?.substring(0, 8) || ''}
         </span>
-        <span className="truncate text-[#BBBBBB]">{file.commitMessage}</span>
+        
       </div>
     </div>
   );
