@@ -3,7 +3,8 @@ import { Trash2, SquareArrowUp, AlertCircle } from "lucide-react";
 import { Avatar } from "../../components/Avatar";
 import { Link } from "react-router-dom";
 
-const Project = ({ id, name, description, onDelete, onUpdate }) => {
+const Project = ({ id, name, description, onDelete, onUpdate, role }) => {
+
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [showUpdateModal, setShowUpdateModal] = useState(false);
     const [updatedProject, setUpdatedProject] = useState({
@@ -91,20 +92,22 @@ const Project = ({ id, name, description, onDelete, onUpdate }) => {
                 </div>
             </div>
 
-            <div className="flex justify-end gap-2">
-                <button
-                    className="p-1 hover:bg-[#3D3D3D] rounded transition-all"
-                    onClick={handleDeleteClick}
-                >
-                    <Trash2 size={18} className="text-gray-400 hover:text-red-500" />
-                </button>
-                <button
-                    className="p-1 hover:bg-[#3D3D3D] rounded transition-all"
-                    onClick={handleUpdateClick}
-                >
-                    <SquareArrowUp size={18} className="text-gray-400 hover:text-green-500" />
-                </button>
-            </div>
+            {role === "owner" && (
+                <div className="flex justify-end gap-2">
+                    <button
+                        className="p-1 hover:bg-[#3D3D3D] rounded transition-all"
+                        onClick={handleDeleteClick}
+                    >
+                        <Trash2 size={18} className="text-gray-400 hover:text-red-500" />
+                    </button>
+                    <button
+                        className="p-1 hover:bg-[#3D3D3D] rounded transition-all"
+                        onClick={handleUpdateClick}
+                    >
+                        <SquareArrowUp size={18} className="text-gray-400 hover:text-green-500" />
+                    </button>
+                </div>
+            )}
 
             {/* Delete Confirmation Modal */}
             {showDeleteModal && (

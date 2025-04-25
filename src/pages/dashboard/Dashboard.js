@@ -36,6 +36,8 @@ function Dashboard() {
         fetchProjects();
     }, []);
 
+    
+
     // Function to handle project deletion
     const handleDeleteProject = async (projectId) => {
         try {
@@ -135,24 +137,7 @@ function Dashboard() {
                     >
                         Projects
                     </button>
-                    <button
-                        className={`pb-2 px-1 text-sm ${activeTab === 'work'
-                            ? 'text-white border-b-2 border-[#0078D4]'
-                            : 'text-gray-400 hover:text-white'
-                            }`}
-                        onClick={() => setActiveTab('work')}
-                    >
-                        My work items
-                    </button>
-                    <button
-                        className={`pb-2 px-1 text-sm ${activeTab === 'pull'
-                            ? 'text-white border-b-2 border-[#0078D4]'
-                            : 'text-gray-400 hover:text-white'
-                            }`}
-                        onClick={() => setActiveTab('pull')}
-                    >
-                        My pull requests
-                    </button>
+
                 </div>
             </div>
 
@@ -182,6 +167,7 @@ function Dashboard() {
                             description={project.description}
                             onDelete={handleDeleteProject}
                             onUpdate={handleUpdateProject}
+                            role={project.role}
                         />
                     ))
                 ) : (

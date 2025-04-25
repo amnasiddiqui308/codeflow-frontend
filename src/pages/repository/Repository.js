@@ -6,12 +6,10 @@ import { CommitDialog } from './CommitDialog';
 import { Layout } from '../../components/layouts/ProjectLayout';
 import { useParams } from 'react-router-dom';
 import api from '../../services/api';
-import { useAuth } from '../../context/AuthContext';
 
 
 
 function Repository() {
-  const { currentUser } = useAuth();
   const [files, setFiles] = useState([]);
   const [selectedFile, setSelectedFile] = useState(null);
   const [isCommitDialogOpen, setIsCommitDialogOpen] = useState(false);
@@ -87,7 +85,6 @@ function Repository() {
       setFiles(response.data.files);
     } catch (error) {
       console.error(error.response?.data?.message || 'Failed to commit file');
-      throw error;
     }
   };
 
