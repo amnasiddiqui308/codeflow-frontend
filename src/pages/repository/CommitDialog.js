@@ -1,27 +1,66 @@
 import React, { useState, useRef } from 'react';
-import { X } from 'lucide-react';
-
-
+import { X, FileText, Code, FileInput } from 'lucide-react';
 
 export const CommitDialog = ({ isOpen, onClose, onCommit }) => {
   const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [fileName, setFileName] = useState('');
   const fileInputRef = useRef(null);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    // Validate file type
+    const validTypes = ['text/', 'application/json', '.txt', '.js', '.jsx', '.ts', '.tsx', '.py', '.java', '.c', '.cpp', '.h', '.html', '.css', '.scss', '.php', '.rb', '.go', '.rs', '.sh'];
+    const isValidType = validTypes.some(type => 
+      file.type.includes(type) || file.name.endsWith(type.replace('.', ''))
+    );
+
+    if (!isValidType) {
+      setError('Only code and text files are allowed');
+      setFileName('');
+      return;
+    }
+
+    setFileName(file.name);
+    setError('');
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    const files = fileInputRef.current?.files;
-    if (files && files[0] && message.trim()) {
-      onCommit(files[0], message);
+    
+    if (!fileInputRef.current?.files?.[0]) {
+      setError('Please select a file');
+      return;
+    }
+
+    if (!message.trim()) {
+      setError('Please enter a commit message');
+      return;
+    }
+
+    try {
+      await onCommit(fileInputRef.current.files[0], message);
       setMessage('');
+      setFileName('');
       onClose();
+    } catch (err) {
+      setError(err.message || 'Failed to commit file');
     }
   };
 
+  const getFileIcon = () => {
+    if (!fileName) return <FileInput className="h-5 w-5" />;
+    if (fileName.endsWith('.txt')) return <FileText className="h-5 w-5" />;
+    return <Code className="h-5 w-5" />;
+  };
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-[#252526] rounded-lg shadow-xl w-full max-w-md">
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+      <div className="bg-[#252526] rounded-lg shadow-xl w-full max-w-md border border-[#3E3E42]">
         <div className="flex justify-between items-center p-4 border-b border-[#3E3E42]">
           <h2 className="text-lg font-semibold text-white">Commit Changes</h2>
           <button 
@@ -33,25 +72,42 @@ export const CommitDialog = ({ isOpen, onClose, onCommit }) => {
         </div>
         
         <form onSubmit={handleSubmit} className="p-4 space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-[#CCCCCC] mb-2">
-              Select File
+          {error && (
+            <div className="p-3 bg-red-900/50 border border-red-500 text-red-200 rounded-md">
+              {error}
+            </div>
+          )}
+          
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-[#CCCCCC]">
+              File to Commit
             </label>
+            <div 
+              onClick={() => fileInputRef.current.click()}
+              className={`flex items-center gap-3 p-3 border rounded-md cursor-pointer transition-colors
+                ${fileName ? 'border-[#0078D4] bg-[#0078D4]/10' : 'border-[#3E3E42] hover:border-[#0078D4]'}`}
+            >
+              <div className={`p-2 rounded-md ${fileName ? 'bg-[#0078D4]' : 'bg-[#2D2D2D]'}`}>
+                {getFileIcon()}
+              </div>
+              <div className="flex-1 truncate">
+                {fileName || 'Select a file...'}
+              </div>
+            </div>
             <input
               type="file"
               ref={fileInputRef}
-              className="block w-full text-sm text-[#CCCCCC]
-                file:mr-4 file:py-2 file:px-4
-                file:rounded-md file:border-0
-                file:text-sm file:font-semibold
-                file:bg-[#2D2D2D] file:text-white
-                hover:file:bg-[#3D3D3D]
-                cursor-pointer"
+              onChange={handleFileChange}
+              className="hidden"
+              accept=".txt,.js,.jsx,.ts,.tsx,.py,.java,.c,.cpp,.h,.html,.css,.scss,.php,.rb,.go,.rs,.sh,.json"
             />
+            <p className="text-xs text-[#6B6B6B]">
+              Allowed: .txt, .js, .jsx, .ts, .tsx, .py, .java, .c, .cpp, .h, .html, .css, .scss, .php, .rb, .go, .rs, .sh, .json
+            </p>
           </div>
           
-          <div>
-            <label className="block text-sm font-medium text-[#CCCCCC] mb-2">
+          <div className="space-y-2">
+            <label className="block text-sm font-medium text-[#CCCCCC]">
               Commit Message
             </label>
             <textarea
@@ -61,26 +117,26 @@ export const CommitDialog = ({ isOpen, onClose, onCommit }) => {
                 focus:outline-none focus:ring-2 focus:ring-[#0078D4] focus:border-transparent
                 placeholder-[#6B6B6B]"
               rows={4}
-              placeholder="Enter your commit message..."
+              placeholder="Describe your changes..."
             />
           </div>
           
-          <div className="flex justify-end pt-4">
+          <div className="flex justify-end gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="mr-3 px-4 py-2 text-[#CCCCCC] hover:text-white transition-colors"
+              className="px-4 py-2 text-[#CCCCCC] hover:text-white transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
-              disabled={!message.trim()}
+              disabled={!message.trim() || !fileName}
               className="px-4 py-2 bg-[#0078D4] text-white rounded-md
                 hover:bg-[#006CBD] transition-colors
                 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              Commit
+              Commit Changes
             </button>
           </div>
         </form>

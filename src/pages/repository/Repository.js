@@ -68,10 +68,27 @@ function Repository() {
 
 
 
-  const handleCommit = (file, message) => {
-    console.log('Committing file:', file);
-    console.log('Commit message:', message);
-    // Here you would typically handle the actual commit process
+  const handleCommit = async (file, message) => {
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('message', message);
+
+      const response = await api.post(
+        `/repositories/files/${repoid}`,
+        formData,
+        {
+          headers: {
+            'Content-Type': 'multipart/form-data'
+          }
+        }
+      );
+
+      setFiles(response.data.files);
+    } catch (error) {
+      console.error(error.response?.data?.message || 'Failed to commit file');
+      throw error;
+    }
   };
 
   if (loading) return (
